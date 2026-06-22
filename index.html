@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>命运骰子 · 平行人生的第一口</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="game-container">
+    <header class="game-header">
+      <h1 class="game-title">命运骰子</h1>
+      <p class="game-subtitle">如果十八岁那年，掷了另一颗骰子……</p>
+      <div class="play-count">
+        <span class="count-label">今日剩余</span>
+        <span class="count-value" id="remainingCount">3</span>
+        <span class="count-label">次</span>
+      </div>
+    </header>
+
+    <section class="dice-stage" aria-label="骰子舞台">
+      <div class="dice-wrapper">
+        <canvas id="diceCanvas" width="320" height="320"></canvas>
+        <div class="dice-glow" aria-hidden="true"></div>
+      </div>
+      <p class="dice-hint" id="diceHint">选择一个方向，掷出你的命运</p>
+    </section>
+
+    <section class="choices-section" aria-label="抉择">
+      <div class="choices-wrapper" id="choicesWrapper">
+        <button class="choice-btn" data-choice="stay">
+          <span class="choice-icon">🏠</span>
+          <span class="choice-text">留下</span>
+          <span class="choice-desc">守着熟悉的城</span>
+        </button>
+        <button class="choice-btn" data-choice="leave">
+          <span class="choice-icon">🚂</span>
+          <span class="choice-text">离开</span>
+          <span class="choice-desc">去远方闯一闯</span>
+        </button>
+        <button class="choice-btn" data-choice="gamble">
+          <span class="choice-icon">🎲</span>
+          <span class="choice-text">赌一把</span>
+          <span class="choice-desc">命运自有安排</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="result-section hidden" id="resultSection" aria-label="结果卡片">
+      <div class="result-card">
+        <div class="result-badge" id="resultBadge">平行人生 · 第 <span id="roundNum">1</span> 局</div>
+        <div class="result-content">
+          <div class="result-row">
+            <span class="result-label">职业</span>
+            <span class="result-value" id="resultCareer">—</span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">城市</span>
+            <span class="result-value" id="resultCity">—</span>
+          </div>
+          <div class="result-divider"></div>
+          <p class="result-verdict" id="resultVerdict">—</p>
+        </div>
+        <div class="result-actions">
+          <button class="btn-secondary" id="copyBtn">
+            <span class="btn-icon">📋</span>复制
+          </button>
+          <button class="btn-primary" id="nextBtn">
+            <span id="nextBtnText">再掷一次</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <p class="copy-tip hidden" id="copyTip">已复制到剪贴板</p>
+      </div>
+    </section>
+
+    <section class="accumulated-tags hidden" id="accumulatedTags" aria-label="累积抉择标签">
+      <span class="tags-label">本局抉择：</span>
+      <div class="tags-list" id="tagsList"></div>
+    </section>
+
+    <section class="full-entry hidden" id="fullEntry" aria-label="完整人生入口">
+      <div class="entry-card">
+        <h3 class="entry-title">免费次数已用完</h3>
+        <p class="entry-desc">带着你的 <span id="entryTagCount">3</span> 个抉择，去生成完整平行人生</p>
+        <button class="btn-large" id="gotoFullBtn">
+          生成完整平行人生
+          <span class="btn-arrow">✨</span>
+        </button>
+        <p class="entry-hint">明天再来，命运又会不一样</p>
+      </div>
+    </section>
+
+    <section class="error-toast hidden" id="errorToast" role="alert">
+      <span class="toast-icon">⚠️</span>
+      <span class="toast-text" id="toastText">加载超时，试试重掷</span>
+      <button class="toast-action" id="retryBtn">重掷</button>
+    </section>
+  </main>
+
+  <script src="./js/dice.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>

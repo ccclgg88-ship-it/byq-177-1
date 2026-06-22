@@ -1,0 +1,12 @@
+{
+  "name": "destiny-dice",
+  "version": "1.0.0",
+  "description": "命运骰子小游戏 - 平行人生的第一口滋味",
+  "scripts": {
+    "dev": "npx http-server -p 3032 -c-1",
+    "start": "npx http-server -p 3032 -c-1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
